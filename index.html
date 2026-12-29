@@ -135,7 +135,7 @@ const pick=e=>{const g=e.target.closest('.t');if(g)show(g.dataset.c)};
 $('map').onclick=pick;
 $('map').onkeydown=e=>{if(e.key==='Enter')pick(e)};
 $('list').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.c)};
-$('q').oninput=()=>{const f=found();if($('q').value&&f.length===1)show(f[0].c);else{hit=null;drawList();drawMap()}};
+$('q').oninput=()=>{const f=found();if($('q').value&&f.length===1)show(f[0].c);else if(hit)clearPick();else drawList()};
 $('q').onkeydown=e=>{if(e.key==='Enter'&&found()[0])show(found()[0].c)};
 const clearPick=()=>{if(!hit)return;hit=null;drawList();drawMap();$('msg').textContent='Pick a tray on the map or in the list.'};
 addEventListener('click',e=>{if(!e.target.closest('.t,li button'))clearPick()});
